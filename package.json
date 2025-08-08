@@ -1,0 +1,22 @@
+{
+  "name": "myapp",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "install:frontend": "cd apps/frontend && pnpm install",
+    "install:backend": "cd apps/backend && pnpm install", 
+    "install": "pnpm run install:frontend && pnpm run install:backend",
+    "dev:backend": "cd apps/backend && pnpm start",
+    "dev:frontend": "cd apps/frontend && pnpm run dev",
+    "dev": "concurrently \"pnpm:dev:backend\" \"pnpm:dev:frontend\"",
+    "start": "cd apps/frontend && pnpm install apps/backend",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+   "devDependencies": {
+        "concurrently": "^9.1.2"
+    }
+}
